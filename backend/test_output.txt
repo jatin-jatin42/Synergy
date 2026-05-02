@@ -1,0 +1,51 @@
+
+> backend@1.0.0 test
+> jest src/tests/dailyUpdate.test.ts
+
+  console.log
+    [dotenv@17.2.3] injecting env (10) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+
+      at _log (node_modules/dotenv/lib/main.js:142:11)
+
+  console.log
+    POST Error: { msg: 'Server Error', error: 'dailyUpdate.save is not a function' }
+
+      at Object.<anonymous> (src/tests/dailyUpdate.test.ts:90:17)
+
+FAIL src/tests/dailyUpdate.test.ts
+  Daily Update Routes
+    POST /api/daily-updates
+      ✕ should create a daily update for an employee with a manager (15 ms)
+      ✓ should return 400 if employee has no manager (2 ms)
+      ✓ should return 404 if project is invalid (1 ms)
+    GET /api/daily-updates
+      ✓ should return updates for the logged-in employee (1 ms)
+      ✓ should return updates for the logged-in manager (1 ms)
+    PATCH /api/daily-updates/:id/review
+      ✓ should allow manager to review their team update (2 ms)
+      ✓ should deny access if user is not a manager (1 ms)
+      ✓ should deny access if manager tries to review update not assigned to them (1 ms)
+
+  ● Daily Update Routes › POST /api/daily-updates › should create a daily update for an employee with a manager
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 500
+
+      91 |       }
+      92 |
+    > 93 |       expect(res.status).toBe(201);
+         |                          ^
+      94 |       expect(res.body).toHaveProperty('workDone', 'Fixed bugs');
+      95 |       // We can't easily check save() on the instance without capturing it, 
+      96 |       // but success implies it worked.
+
+      at Object.<anonymous> (src/tests/dailyUpdate.test.ts:93:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        0.908 s, estimated 2 s
+Ran all test suites matching src/tests/dailyUpdate.test.ts.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

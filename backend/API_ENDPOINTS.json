@@ -1,0 +1,1024 @@
+{
+  "apiDocumentation": {
+    "baseUrl": "http://localhost:5000",
+    "version": "1.0.0",
+    "generatedDate": "2025-12-13",
+    "totalEndpoints": 90,
+    "routes": [
+      {
+        "module": "Authentication",
+        "basePath": "/api/auth",
+        "file": "auth.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/login",
+            "fullPath": "/api/auth/login",
+            "authRequired": false,
+            "roleRestrictions": [],
+            "description": "User login with credentials",
+            "parameters": {
+              "body": ["email", "password"]
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/register",
+            "fullPath": "/api/auth/register",
+            "authRequired": false,
+            "roleRestrictions": [],
+            "description": "User registration",
+            "parameters": {
+              "body": ["email", "password", "name", "role"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/google",
+            "fullPath": "/api/auth/google",
+            "authRequired": false,
+            "roleRestrictions": [],
+            "description": "Initiate Google OAuth login"
+          },
+          {
+            "method": "GET",
+            "path": "/google/callback",
+            "fullPath": "/api/auth/google/callback",
+            "authRequired": false,
+            "roleRestrictions": [],
+            "description": "Google OAuth callback handler"
+          },
+          {
+            "method": "GET",
+            "path": "/manager/dashboard",
+            "fullPath": "/api/auth/manager/dashboard",
+            "authRequired": true,
+            "middleware": ["protect", "managerOnly"],
+            "roleRestrictions": ["MANAGER"],
+            "description": "Manager dashboard access"
+          }
+        ]
+      },
+      {
+        "module": "User Management",
+        "basePath": "/api/users",
+        "file": "user.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/users",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all users"
+          },
+          {
+            "method": "GET",
+            "path": "/stats",
+            "fullPath": "/api/users/stats",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get user statistics"
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id",
+            "fullPath": "/api/users/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Edit user details",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id/promote",
+            "fullPath": "/api/users/:id/promote",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Promote user to manager",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id/assign-manager",
+            "fullPath": "/api/users/:id/assign-manager",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Assign manager to user",
+            "parameters": {
+              "path": ["id"],
+              "body": ["managerId"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id/deactivate",
+            "fullPath": "/api/users/:id/deactivate",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Deactivate user account",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id/activate",
+            "fullPath": "/api/users/:id/activate",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Activate user account",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/teams/create",
+            "fullPath": "/api/users/teams/create",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Create new team",
+            "parameters": {
+              "body": ["name", "description", "members"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/teams",
+            "fullPath": "/api/users/teams",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all teams"
+          },
+          {
+            "method": "GET",
+            "path": "/teams/:id",
+            "fullPath": "/api/users/teams/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get team by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/teams/:id",
+            "fullPath": "/api/users/teams/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Update team details (ADMIN or MANAGER who owns the team)",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/teams/:id",
+            "fullPath": "/api/users/teams/:id",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Delete team",
+            "parameters": {
+              "path": ["id"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Projects",
+        "basePath": "/api/projects",
+        "file": "project.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/projects",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all projects (filtered by role)"
+          },
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/projects",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Create new project",
+            "parameters": {
+              "body": ["name", "description", "teamIds", "managerId"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/projects/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get project by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/:id",
+            "fullPath": "/api/projects/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Update project (ADMIN all, MANAGER own)",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:id",
+            "fullPath": "/api/projects/:id",
+            "authRequired": true,
+            "middleware": ["protect", "adminOnly"],
+            "roleRestrictions": ["ADMIN"],
+            "description": "Delete project",
+            "parameters": {
+              "path": ["id"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Tasks",
+        "basePath": "/api/tasks",
+        "file": "task.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/tasks",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all tasks (filtered by role)"
+          },
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/tasks",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Create task (controller enforces: employees can only create subtasks)",
+            "parameters": {
+              "body": ["title", "description", "projectId", "assignedTo", "priority", "dueDate"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/tasks/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get task by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/:id",
+            "fullPath": "/api/tasks/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Update task (controller enforces restrictions)",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:id",
+            "fullPath": "/api/tasks/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Delete task (employees can only delete own subtasks)",
+            "parameters": {
+              "path": ["id"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Daily Updates",
+        "basePath": "/api/daily-updates",
+        "file": "dailyupdate.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/daily-updates",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get daily updates (filtered by role)"
+          },
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/daily-updates",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["EMPLOYEE", "INTERN"],
+            "description": "Create daily update",
+            "parameters": {
+              "body": ["content", "tasksCompleted", "blockers"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/daily-updates/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get daily update by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/:id",
+            "fullPath": "/api/daily-updates/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["EMPLOYEE", "INTERN", "MANAGER"],
+            "description": "Update daily update",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id/review",
+            "fullPath": "/api/daily-updates/:id/review",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["MANAGER"],
+            "description": "Review daily update (approve/reject/flag)",
+            "parameters": {
+              "path": ["id"],
+              "body": ["status", "comments"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Weekly Reports",
+        "basePath": "/api/weekly-reports",
+        "file": "weeklyUpdate.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/weekly-reports",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["MANAGER", "ADMIN"],
+            "description": "Get weekly reports"
+          },
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/weekly-reports",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["MANAGER"],
+            "description": "Create weekly report",
+            "parameters": {
+              "body": ["weekStartDate", "weekEndDate", "summary", "achievements", "challenges"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/weekly-reports/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["MANAGER", "ADMIN"],
+            "description": "Get weekly report by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/:id",
+            "fullPath": "/api/weekly-reports/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["MANAGER"],
+            "description": "Update weekly report (own drafts only)",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:id",
+            "fullPath": "/api/weekly-reports/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["MANAGER", "ADMIN"],
+            "description": "Delete weekly report",
+            "parameters": {
+              "path": ["id"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Meetings",
+        "basePath": "/api/meetings",
+        "file": "meetings.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/meetings",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Create new meeting",
+            "parameters": {
+              "body": ["title", "description", "date", "time", "participants"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/meetings",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all meetings with filters"
+          },
+          {
+            "method": "GET",
+            "path": "/upcoming",
+            "fullPath": "/api/meetings/upcoming",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get upcoming meetings"
+          },
+          {
+            "method": "GET",
+            "path": "/calendar/monthly",
+            "fullPath": "/api/meetings/calendar/monthly",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get monthly calendar meetings",
+            "parameters": {
+              "query": ["month", "year"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/meetings/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get meeting by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id",
+            "fullPath": "/api/meetings/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Update meeting (organizer only, enforced in controller)",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:id",
+            "fullPath": "/api/meetings/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Delete meeting (organizer only, enforced in controller)",
+            "parameters": {
+              "path": ["id"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Issues",
+        "basePath": "/api/issues",
+        "file": "issues.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/issues",
+            "authRequired": true,
+            "middleware": ["protect", "upload.array"],
+            "roleRestrictions": [],
+            "description": "Create issue with file attachments (max 10 files, 50MB each)",
+            "parameters": {
+              "body": ["title", "description", "priority", "status"],
+              "files": ["attachments"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/issues",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all issues"
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/issues/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get issue by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id",
+            "fullPath": "/api/issues/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Update issue",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:id",
+            "fullPath": "/api/issues/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Delete issue",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/:id/comments",
+            "fullPath": "/api/issues/:id/comments",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Add comment to issue",
+            "parameters": {
+              "path": ["id"],
+              "body": ["comment"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:issueId/comments/:commentId",
+            "fullPath": "/api/issues/:issueId/comments/:commentId",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Delete comment from issue",
+            "parameters": {
+              "path": ["issueId", "commentId"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:issueId/attachments/:attachmentId",
+            "fullPath": "/api/issues/:issueId/attachments/:attachmentId",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Delete attachment from issue",
+            "parameters": {
+              "path": ["issueId", "attachmentId"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Messages",
+        "basePath": "/api/messages",
+        "file": "message.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/send/:recipientId",
+            "fullPath": "/api/messages/send/:recipientId",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Send individual message (1:1)",
+            "parameters": {
+              "path": ["recipientId"],
+              "body": ["message"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/:userId",
+            "fullPath": "/api/messages/:userId",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get messages with specific user (1:1 conversation)",
+            "parameters": {
+              "path": ["userId"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/conversations/individual/list",
+            "fullPath": "/api/messages/conversations/individual/list",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all individual conversations"
+          },
+          {
+            "method": "GET",
+            "path": "/conversations/team/list",
+            "fullPath": "/api/messages/conversations/team/list",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all team conversations"
+          },
+          {
+            "method": "POST",
+            "path": "/team/:teamId/send",
+            "fullPath": "/api/messages/team/:teamId/send",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Send message to team",
+            "parameters": {
+              "path": ["teamId"],
+              "body": ["message"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/team/:teamId",
+            "fullPath": "/api/messages/team/:teamId",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get team messages",
+            "parameters": {
+              "path": ["teamId"]
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/clear",
+            "fullPath": "/api/messages/clear",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Clear conversation (individual or team)",
+            "parameters": {
+              "body": ["conversationId", "conversationType"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Notifications",
+        "basePath": "/api/notifications",
+        "file": "notification.routes.ts",
+        "registered": false,
+        "note": "Route file exists but not registered in app.ts",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/notifications",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all notifications",
+            "parameters": {
+              "query": ["limit", "skip"]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/stats",
+            "fullPath": "/api/notifications/stats",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get notification statistics"
+          },
+          {
+            "method": "PUT",
+            "path": "/:notificationId/read",
+            "fullPath": "/api/notifications/:notificationId/read",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Mark notification as read",
+            "parameters": {
+              "path": ["notificationId"]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/mark-all/read",
+            "fullPath": "/api/notifications/mark-all/read",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Mark all notifications as read"
+          },
+          {
+            "method": "DELETE",
+            "path": "/:notificationId",
+            "fullPath": "/api/notifications/:notificationId",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Delete single notification",
+            "parameters": {
+              "path": ["notificationId"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/",
+            "fullPath": "/api/notifications",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Clear all notifications"
+          }
+        ]
+      },
+      {
+        "module": "Learning Resources",
+        "basePath": "/api/resources/learning",
+        "file": "learningResource.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/resources/learning",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all learning resources"
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/resources/learning/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get learning resource by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/resources/learning",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Create learning resource",
+            "parameters": {
+              "body": ["title", "description", "url", "category"]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/:id",
+            "fullPath": "/api/resources/learning/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Update learning resource",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:id",
+            "fullPath": "/api/resources/learning/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Delete learning resource",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/:id/like",
+            "fullPath": "/api/resources/learning/:id/like",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Like/unlike learning resource",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "PATCH",
+            "path": "/:id/view",
+            "fullPath": "/api/resources/learning/:id/view",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Track resource view",
+            "parameters": {
+              "path": ["id"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Tool Resources",
+        "basePath": "/api/resources/tools-tech",
+        "file": "toolResource.routes.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "fullPath": "/api/resources/tools-tech",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get all tool resources"
+          },
+          {
+            "method": "GET",
+            "path": "/:id",
+            "fullPath": "/api/resources/tools-tech/:id",
+            "authRequired": true,
+            "middleware": ["protect"],
+            "roleRestrictions": [],
+            "description": "Get tool resource by ID",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/",
+            "fullPath": "/api/resources/tools-tech",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Create tool resource",
+            "parameters": {
+              "body": ["name", "description", "category", "url"]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/:id",
+            "fullPath": "/api/resources/tools-tech/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Update tool resource",
+            "parameters": {
+              "path": ["id"]
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/:id",
+            "fullPath": "/api/resources/tools-tech/:id",
+            "authRequired": true,
+            "middleware": ["protect", "authorize"],
+            "roleRestrictions": ["ADMIN", "MANAGER"],
+            "description": "Delete tool resource",
+            "parameters": {
+              "path": ["id"]
+            }
+          }
+        ]
+      },
+      {
+        "module": "Health Check",
+        "basePath": "/api",
+        "file": "app.ts",
+        "registered": true,
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/health",
+            "fullPath": "/api/health",
+            "authRequired": false,
+            "roleRestrictions": [],
+            "description": "API health check"
+          }
+        ]
+      }
+    ],
+    "unregisteredRoutes": [
+      {
+        "file": "team.routes.ts",
+        "reason": "Not registered in app.ts - Team management handled via /api/users/teams/*"
+      },
+      {
+        "file": "test.routes.ts",
+        "reason": "Not registered in app.ts - Contains test notification endpoint"
+      },
+      {
+        "file": "upload.routes.ts",
+        "reason": "Not registered in app.ts - File uploads handled in issue creation"
+      },
+      {
+        "file": "daliyupdate.routes.ts",
+        "reason": "Typo in filename - Likely duplicate of dailyupdate.routes.ts"
+      },
+      {
+        "file": "notification.routes.ts",
+        "reason": "Not registered in app.ts - Notification routes not mounted"
+      }
+    ],
+    "middleware": {
+      "protect": "Validates JWT token and authenticates user",
+      "adminOnly": "Restricts access to ADMIN role only",
+      "managerOnly": "Restricts access to MANAGER role only",
+      "authorize": "Restricts access to specified roles (flexible)",
+      "upload": "Handles file uploads using multer"
+    },
+    "roles": [
+      "ADMIN",
+      "MANAGER",
+      "EMPLOYEE",
+      "INTERN"
+    ]
+  }
+}

@@ -1,0 +1,474 @@
+openapi: 3.0.0
+info:
+  title: Synergy Project API Documentation
+  version: 1.0.0
+  description: API documentation for Synergy Workforce & Project Management System
+servers:
+  - url: http://localhost:8000
+    description: Local Server
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [ADMIN, MANAGER, EMPLOYEE]
+        isActive:
+          type: boolean
+        managerId:
+          type: string
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        assignedTo:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [ACTIVE, COMPLETED, ON HOLD]
+
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+        projectId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        assignedTo:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, IN PROGRESS, DONE]
+
+    DailyUpdate:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        task:
+          type: string
+        status:
+          type: string
+        feedback:
+          type: string
+
+    WeeklyReport:
+      type: object
+      properties:
+        id:
+          type: string
+        managerId:
+          type: string
+        summary:
+          type: string
+        goals:
+          type: string
+        blockers:
+          type: string
+        status:
+          type: string
+          enum: [DRAFT, SUBMITTED]
+
+    Meeting:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        date:
+          type: string
+        attendees:
+          type: array
+          items:
+            type: string
+
+security:
+  - BearerAuth: []
+
+paths:
+  # -------------------------
+  # AUTH ROUTES
+  # -------------------------
+  /api/auth/login:
+    post:
+      summary: User login
+      tags: [Auth]
+      security: [] # Public route
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        200:
+          description: Login success
+
+  /api/auth/register:
+    post:
+      summary: Register new user
+      tags: [Auth]
+      security: [] # Public route
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/User"
+      responses:
+        201:
+          description: User registered
+
+  /api/auth/google:
+    get:
+      summary: Google OAuth Login
+      tags: [Auth]
+      security: [] # Public route
+      responses:
+        302:
+          description: Redirect to Google OAuth
+
+  # -------------------------
+  # USER ROUTES
+  # -------------------------
+  /api/users:
+    get:
+      summary: Get all users
+      tags: [Users]
+      responses:
+        200:
+          description: List of users
+
+  /api/users/{id}/promote:
+    patch:
+      summary: Promote a user to Manager
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: User promoted
+
+  /api/users/{id}/assign-manager:
+    patch:
+      summary: Assign manager to employee
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Manager assigned
+
+  /api/users/stats:
+    get:
+      summary: Get team/user statistics
+      tags: [Users]
+      responses:
+        200:
+          description: User statistics
+
+  # -------------------------
+  # PROJECT ROUTES
+  # -------------------------
+  /api/projects:
+    get:
+      summary: Get all projects
+      tags: [Projects]
+      responses:
+        200:
+          description: List of projects
+    post:
+      summary: Create new project
+      tags: [Projects]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Project"
+      responses:
+        201:
+          description: Project created
+
+  /api/projects/{id}:
+    get:
+      summary: Get project by ID
+      tags: [Projects]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Project details
+    put:
+      summary: Update project
+      tags: [Projects]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Project updated
+    delete:
+      summary: Delete project
+      tags: [Projects]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Project deleted
+
+  # -------------------------
+  # TASK ROUTES
+  # -------------------------
+  /api/tasks:
+    get:
+      summary: Get tasks
+      tags: [Tasks]
+      responses:
+        200:
+          description: List of tasks
+    post:
+      summary: Create a task
+      tags: [Tasks]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Task"
+      responses:
+        201:
+          description: Task created
+
+  /api/tasks/{id}:
+    put:
+      summary: Update task
+      tags: [Tasks]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Task updated
+    delete:
+      summary: Delete task
+      tags: [Tasks]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Task deleted
+
+  # -------------------------
+  # DAILY UPDATE ROUTES
+  # -------------------------
+  /api/daily-updates:
+    get:
+      summary: Get daily updates
+      tags: [Daily Updates]
+      responses:
+        200:
+          description: Daily updates list
+    post:
+      summary: Create daily update
+      tags: [Daily Updates]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DailyUpdate"
+      responses:
+        201:
+          description: Daily update created
+
+  /api/daily-updates/{id}/review:
+    patch:
+      summary: Review a daily update
+      tags: [Daily Updates]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Daily update reviewed
+
+  # -------------------------
+  # WEEKLY REPORT ROUTES
+  # -------------------------
+  /api/weekly-reports:
+    get:
+      summary: Get weekly reports
+      tags: [Weekly Reports]
+      responses:
+        200:
+          description: Weekly reports
+    post:
+      summary: Create weekly report
+      tags: [Weekly Reports]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeeklyReport"
+      responses:
+        201:
+          description: Weekly report created
+
+  /api/weekly-reports/{id}:
+    get:
+      summary: Get weekly report by ID
+      tags: [Weekly Reports]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Weekly report details
+    put:
+      summary: Update weekly report
+      tags: [Weekly Reports]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Weekly report updated
+    delete:
+      summary: Delete weekly report
+      tags: [Weekly Reports]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Weekly report deleted
+
+  # -------------------------
+  # MEETINGS ROUTES
+  # -------------------------
+  /api/meetings:
+    post:
+      summary: Create meeting
+      tags: [Meetings]
+      responses:
+        201:
+          description: Meeting created
+    get:
+      summary: Get all meetings
+      tags: [Meetings]
+      responses:
+        200:
+          description: Meeting list
+
+  /api/meetings/upcoming:
+    get:
+      summary: Get upcoming meetings
+      tags: [Meetings]
+      responses:
+        200:
+          description: Upcoming meetings
+
+  /api/meetings/calendar/monthly:
+    get:
+      summary: Get monthly meetings
+      tags: [Meetings]
+      responses:
+        200:
+          description: Monthly meetings list
+
+  /api/meetings/{id}:
+    get:
+      summary: Get meeting by ID
+      tags: [Meetings]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Meeting details
+    patch:
+      summary: Update meeting
+      tags: [Meetings]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Meeting updated
+    delete:
+      summary: Delete meeting
+      tags: [Meetings]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Meeting deleted
